@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sito Romantico</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #feada6 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    
+    #intro-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #ff758c;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      cursor: pointer;
+      transition: opacity 1s ease, transform 1s ease, visibility 1s;
+    }
+
+    
+    .cuore-apertura {
+      font-size: 100px;
+      animation: pulsanteApertura 1.2s infinite alternate ease-in-out;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+      transition: transform 0.8s ease;
+    }
+
+    .testo-clicca {
+      margin-top: 20px;
+      color: white;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 300;
+      animation: dissolvenzaTesto 1.5s infinite alternate;
+    }
+
+    
+    #intro-overlay.aperto {
+      opacity: 0;
+      transform: scale(1.5);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    #intro-overlay.aperto .cuore-apertura {
+      transform: scale(4) rotate(15deg);
+    }
+
+  
+    .centro {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: #ffffff;
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(255, 105, 180, 0.5), 2px 2px 8px rgba(0, 0, 0, 0.2);
+      padding: 30px 40px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.2);
+      
+      
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 1.2s ease 0.5s, transform 1.2s ease 0.5s;
+    }
+
+    
+    .centro.visibile {
+      opacity: 1;
+      transform: scale(1);
+      animation: battitoTesto 2.5s infinite ease-in-out 1.7s;
+    }
+
+    
+    .emoji-cadente {
+      position: absolute;
+      top: -60px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: cadutaRomantica linear infinite;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
+    }
+
+    
+    @keyframes pulsanteApertura {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.25); }
+    }
+
+    @keyframes dissolvenzaTesto {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes battitoTesto {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.2);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 12px 40px 0 rgba(255, 105, 180, 0.4);
+        text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 2px 2px 8px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    
+    @keyframes cadutaRomantica {
+      0% {
+        transform: translateY(0) rotate(0deg) rotateY(0deg) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      30% {
+        transform: translateY(30vh) rotate(45deg) rotateY(180deg) translateX(35px);
+      }
+      60% {
+        transform: translateY(65vh) rotate(-30deg) rotateY(360deg) translateX(-35px);
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(108vh) rotate(90deg) rotateY(540deg) translateX(20px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div id="intro-overlay" onclick="apriSito()">
+    <div class="cuore-apertura">💖</div>
+    <div class="testo-clicca">Clicca per aprire</div>
+  </div>
+
+  
+  <div class="centro" id="testo-centrale">
+    💦🍆🔥TUA MADRE CALDA A 7 METRI !!!🔥🍆💦
+  </div>
+
+  <script>
+    
+    const emojiScelte = ['💖', '💦', '🍆', '🔥', '🌹'];
+    
+    let intervalloEmoji = null;
+
+    
+    function apriSito() {
+      const overlay = document.getElementById('intro-overlay');
+      const testo = document.getElementById('testo-centrale');
+
+      
+      overlay.classList.add('aperto');
+      
+      
+      testo.classList.add('visibile');
+
+      
+      setTimeout(() => {
+        if (!intervalloEmoji) {
+          intervalloEmoji = setInterval(creaEmoji, 250);
+        }
+      }, 400);
+    }
+
+    
+    function creaEmoji() {
+      const emojiElem = document.createElement('div');
+      emojiElem.classList.add('emoji-cadente');
+      
+      
+      emojiElem.innerText = emojiScelte[Math.floor(Math.random() * emojiScelte.length)];
+      
+      
+      emojiElem.style.left = Math.random() * 98 + 'vw';
+      
+      
+      const dimensione = Math.random() * 24 + 16;
+      emojiElem.style.fontSize = dimensione + 'px';
+      
+   
+      const durata = Math.random() * 4 + 5;
+      emojiElem.style.animationDuration = durata + 's';
+
+      document.body.appendChild(emojiElem);
+
+      
+      setTimeout(() => {
+        emojiElem.remove();
+      }, durata * 1000);
+    }
+  </script>
+</body>
+</html>
